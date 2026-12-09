@@ -1,0 +1,23 @@
+{
+  "_sobre": "Escritas de SQL que precisam (ou não) casar depois de normalizarSql(). Usado por testes/unit/teste_unitario.php e tools/validar_sql.py (a cópia em Python). [a, b, igual, descrição]",
+  "casos": [
+    ["SELECT nome FROM alunos;", "select nome from alunos", true, "maiúsculas e o ; do fim não contam"],
+    ["SELECT nome,idade FROM alunos", "SELECT nome , idade\n  FROM alunos", true, "espaços e quebras de linha não contam"],
+    ["SELECT * FROM alunos WHERE turma = 'A'", "select * from alunos where turma=\"A\"", true, "aspas duplas valem como simples"],
+    ["SELECT nome FROM alunos WHERE turma = 'A'", "SELECT nome FROM alunos WHERE turma = 'a'", false, "texto entre aspas: 'A' é diferente de 'a'"],
+    ["SELECT nome FROM `alunos`", "SELECT nome FROM alunos", true, "crase do MySQL some"],
+    ["SELECT nome FROM alunos -- todos", "SELECT nome FROM alunos", true, "comentário de linha não conta"],
+    ["/* lista */ SELECT nome FROM alunos", "SELECT nome FROM alunos", true, "comentário de bloco não conta"],
+    ["SELECT nome FROM alunos WHERE idade != 12", "SELECT nome FROM alunos WHERE idade <> 12", true, "!= e <> são a mesma coisa"],
+    ["SELECT nome FROM alunos ORDER BY nome ASC", "SELECT nome FROM alunos ORDER BY nome", true, "ASC explícito é o padrão"],
+    ["SELECT nome FROM alunos ORDER BY nome ASC LIMIT 3", "SELECT nome FROM alunos ORDER BY nome LIMIT 3", true, "ASC antes do LIMIT"],
+    ["SELECT nome FROM alunos ORDER BY nome DESC", "SELECT nome FROM alunos ORDER BY nome", false, "DESC muda a consulta"],
+    ["SELECT a.nome FROM alunos a INNER JOIN turmas t ON t.id = a.turma_id", "SELECT a.nome FROM alunos a JOIN turmas t ON t.id = a.turma_id", true, "INNER JOIN é o JOIN"],
+    ["SELECT COUNT( * ) FROM alunos", "select count(*) from alunos", true, "espaço dentro do parêntese não conta"],
+    ["SELECT nome, idade FROM alunos", "SELECT idade, nome FROM alunos", false, "a ordem das colunas conta"],
+    ["SELECT nome FROM alunos WHERE nome = 'D''Ávila'", "SELECT nome FROM alunos WHERE nome = 'D\\'Ávila'", true, "aspa dentro do texto, dos dois jeitos"],
+    ["SELECT nome FROM alunos WHERE nome = 'Ana  Luiza'", "SELECT nome FROM alunos WHERE nome = 'Ana Luiza'", false, "espaço DENTRO das aspas conta"],
+    ["SELECT nomes FROM alunos", "SELECT nome FROM alunos", false, "nome de coluna errado não passa"],
+    ["SELECT nome FROM alunos WHERE nota >= 7", "SELECT nome FROM alunos WHERE nota > = 7", true, "limite conhecido: > = separado passa (o MySQL recusaria)"]
+  ]
+}

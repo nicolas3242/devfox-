@@ -1,0 +1,21 @@
+{
+  "_sobre": "Exemplos da regra de comparação de saídas. Conferidos pela versão PHP (includes/correcao.php) E pela versão JavaScript (assets/js/comparacao.js): se uma mudar sem a outra, um dos testes unitários falha.",
+  "casos": [
+    ["15", "15", "igual", "idêntico"],
+    ["  15  ", "15", "igual", "espaços nas pontas não contam"],
+    ["Olá,   mundo", "Olá, mundo", "igual", "espaços repetidos dentro da linha não contam"],
+    ["Python\nDevFox", "Python\nDevFox", "igual", "duas linhas iguais"],
+    ["Python\r\nDevFox", "Python\nDevFox", "igual", "quebra de linha do Windows (\\r\\n)"],
+    ["Python\nDevFox\n\n", "Python\nDevFox", "igual", "linhas em branco no fim não contam"],
+    ["Python DevFox", "Python\nDevFox", "diferente", "a quebra de linha CONTA (o furo da v16)"],
+    ["true", "True", "caixa", "só maiúscula/minúscula: avisa o aluno"],
+    ["olá, ana!", "Olá, Ana!", "caixa", "maiúsculas com acento"],
+    ["8", "8.0", "diferente", "8 não é 8.0"],
+    ["à", "a", "acento", "acento conta (v20: avisa que é só acento)"],
+    ["Voce tem 15 anos", "Você tem 15 anos", "acento", "só faltou o acento"],
+    ["VOCE", "você", "acento", "acento e maiúscula juntos: avisa como acento"],
+    ["Voce tem 16 anos", "Você tem 15 anos", "diferente", "acento + outra diferença: diferente"],
+    ["a b", "a b", "igual", "espaço não separável vira espaço comum"],
+    ["", "0", "diferente", "vazio não é zero"]
+  ]
+}

@@ -1,0 +1,2 @@
+Os ZIPs do Projeto Final ficam aqui, com nome aleatorio (includes/projeto_final.php).
+Nao vao para o Git. O exemplo-projeto-final.zip e o da turma de demonstracao.

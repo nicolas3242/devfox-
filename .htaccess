@@ -1,0 +1,50 @@
+# =====================================================================
+# DevFox — regras de acesso do Apache (raiz do projeto)
+# =====================================================================
+# O projeto inteiro fica dentro do htdocs, então TUDO aqui pode ser pedido
+# pelo navegador. Sem estas regras, http://.../DevFox/database/banco.sql
+# entregava o gabarito de todas as atividades (inclusive dos casos de teste
+# ocultos) e o README mostrava a senha do admin.
+#
+# Regra geral: o navegador só precisa das páginas .php e de assets/.
+# Arquivos de desenvolvimento (SQL, Markdown, Python, planilhas, scripts
+# .bat, logs) nunca são servidos.
+
+# Sem listagem de pasta: abrir /DevFox/assets/ não mostra os arquivos.
+Options -Indexes
+
+# O Apache de instalações mais antigas do XAMPP não conhece .wasm e entrega o
+# arquivo como "application/octet-stream". O navegador então recusa o caminho
+# rápido de carregamento do WebAssembly, e o Python da primeira trilha fica
+# lento (ou falha, dependendo da versão). Uma linha evita isso.
+<IfModule mod_mime.c>
+    AddType application/wasm .wasm
+</IfModule>
+
+# Cabeçalhos de segurança (v17). Sem eles, outro site podia abrir o DevFox
+# numa moldura invisível e induzir o aluno a clicar onde não queria
+# (clickjacking).
+#   - frame-ancestors 'self' / X-Frame-Options: só o próprio DevFox pode
+#     emoldurar suas páginas (a prévia de HTML do exercício continua
+#     funcionando: ela é um iframe do próprio site).
+#   - nosniff: o navegador não "adivinha" o tipo de um arquivo.
+#   - Referrer-Policy: links para fora não levam o endereço completo da página.
+# Uma política de conteúdo (CSP) completa ficou de fora de propósito: as telas
+# usam pequenos <script> embutidos e o Pyodide/CodeMirror têm CDN como plano B;
+# uma CSP rígida quebraria isso sem o mesmo ganho para um sistema local.
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<FilesMatch "\.(sql|md|py|bat|sh|log|xlsx|xls|csv|neon|lock|ini|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Arquivos ocultos (.gitignore, .gitattributes, .env...) e a pasta .git.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git(/|$)
