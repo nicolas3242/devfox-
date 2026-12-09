@@ -112,8 +112,4 @@ Como rodar: **[`testes/README.md`](testes/README.md)**.
 O sistema funciona ponta a ponta: cadastro → login → trilha → aula → exercício com
 execução real de código → prova → XP → ranking → perfil.
 
-O que ainda falta, priorizado e pronto para lançar no Jira, está em
-**[`docs/BACKLOG_JIRA.md`](docs/BACKLOG_JIRA.md)**. O plano de produção em fases
-está em `docs/plano-producao.html` (abra no navegador).
-
 O próximo passo sempre atual fica no topo do **`AI_HANDOFF.md`**.
